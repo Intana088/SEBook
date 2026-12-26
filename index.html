@@ -3,10 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My GitHub Pages Site</title>
+  <title>Answer to Exercises | Software Engineering, International Edition</title>
+  <meta name="description" content="Answers to the exercises in Software Engineering, International Edition, by Adisak. Read online or download the PDF.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --text: #10212f;
+      --muted: #4a5e70;
+      --line: #d9e2f3;
+      --accent: #04487c;
+      --accent-hover: #03345a;
+      --on-accent: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1822;
+        --surface: #142534;
+        --text: #e8f0f7;
+        --muted: #a3b6c7;
+        --line: #29404f;
+        --accent: #84c0ee;
+        --accent-hover: #abd6f6;
+        --on-accent: #0c1822;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      max-width: 85rem;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 4rem);
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .book {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .book em { font-family: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif; font-style: italic; white-space: nowrap; }
+    .intro { margin: 0 0 2rem; color: var(--muted); }
+    .author { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-weight: 500; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .button {
+      padding: 0.75rem 1.35rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 0.5rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .button:hover { border-color: var(--accent-hover); color: var(--accent-hover); }
+    .button.primary { background: var(--accent); color: var(--on-accent); }
+    .button.primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+    .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .preview {
+      height: min(82vh, 60rem);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      box-shadow: 0 1.25rem 3rem rgb(4 72 124 / 0.14);
+    }
+    .preview object { display: block; width: 100%; height: 100%; }
+    .fallback { padding: 2rem; color: var(--muted); }
+    .fallback a { color: var(--accent); }
+
+    /* Phones show PDFs poorly inside a page, so only the buttons remain. */
+    @media (max-width: 56rem) {
+      .page { grid-template-columns: 1fr; }
+      .preview { display: none; }
+    }
+    @media (max-width: 28rem) {
+      .button { flex: 1 1 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .button { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello World!</h1>
-  <p>My site is live on GitHub Pages: Adsak.</p>
+  <main class="page">
+    <section>
+      <p class="book">Software Engineering, <em>International Edition</em></p>
+      <h1>Answer to Exercises</h1>
+      <p class="intro">Answers to the exercises in the book. Read them online or download the PDF.</p>
+      <div class="actions">
+        <a class="button primary" href="docs/AnswerToExercise_SEBook_Adisak.pdf" target="_blank" rel="noopener">View PDF</a>
+        <a class="button" href="docs/AnswerToExercise_SEBook_Adisak.pdf" download>Download PDF</a>
+      </div>
+      <p class="author">Adisak</p>
+    </section>
+
+    <section class="preview" aria-label="PDF preview">
+      <object data="docs/AnswerToExercise_SEBook_Adisak.pdf#view=FitH" type="application/pdf" aria-label="Answer to Exercises PDF">
+        <p class="fallback">The preview can't be shown here. <a href="docs/AnswerToExercise_SEBook_Adisak.pdf">Open the PDF</a> instead.</p>
+      </object>
+    </section>
+  </main>
 </body>
 </html>
